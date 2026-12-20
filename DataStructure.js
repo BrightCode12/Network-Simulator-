@@ -1,4 +1,4 @@
-class NetworkDevice {
+class networkDevice {
 	constructor(id, name, type) {
 		this.id = id;
 		this.name = name;
@@ -8,7 +8,7 @@ class NetworkDevice {
 	}
 }
 
-class Computer extends NetworkDevice {
+class Computer extends networkDevice {
 	constructor(id, name, os = "windows") {
 		super(id, name, "computer");
 		this.os = os;
@@ -18,7 +18,7 @@ class Computer extends NetworkDevice {
 	}
 }
 
-class Hub extends NetworkDevice {
+class Hub extends networkDevice {
 	constructor(id, name, portCount = 4) {
 		super(id, name, "hub");
 		this.layer = 1;
@@ -26,7 +26,7 @@ class Hub extends NetworkDevice {
 	}
 }
 
-class Switch extends NetworkDevice {
+class Switch extends networkDevice {
 	constructor(id, name, isManaged = true) {
 		super(id, name, "switch");
 		this.layer = 2;
@@ -36,7 +36,7 @@ class Switch extends NetworkDevice {
 	}
 }
 
-class Router extends NetworkDevice {
+class Router extends networkDevice {
 	constructor(id, name, model = "Pw-Router") {
 		super(id, name, "router");
 		this.layer = 3;
@@ -57,17 +57,17 @@ class link {
 		this.id = id;
 		this.source = { deviceId: sourceDeviceId, portId: sourcePortId };
 		this.target = { deviceId: targetDeviceId, portId: targetPortId };
-		this.medium - "ethernet";
+		this.medium = "ethernet";
 		this.bandwidthMbps = bandwidthMbps;
 		this.latencyMs = 1;
 		this.status = "up";
 	}
 }
 
-class NetworkInterface {
+class networkInterface {
 	constructor(id, name, macAddress, ipAddress = null, subnetMask = null) {
 		this.id = id;
-		this.id = name;
+		this.name = name;
 		this.macAddress = macAddress;
 		this.IpAddress = ipAddress;
 		this.SubnetMask = subnetMask;
@@ -85,4 +85,14 @@ class ipPacket {
         this.payload = payload;
         this.ttl = ttl;
 	}
+}
+
+class networkFrame {
+    constructor(sourceMac, destinationMac, etherType = 0x0800, payLoad = null, vlanId = null) {
+        this.sourceMacAddress = sourceMac;
+        this.destinationMacAddress = destinationMac;
+        this.etherType = etherType;
+        this.payload = payLoad;
+        this.vlanId = vlanId;
+    }
 }
