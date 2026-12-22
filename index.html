@@ -7,6 +7,275 @@
 		<link rel="stylesheet" href="style.css" />
 	</head>
 	<body>
+		<svg
+			class="workspace"
+			width="1000"
+			height="600"
+			viewBox="0 0 1000 600"
+			xmlns="http://www.w3.org/2000/svg"
+		>
+			<defs>
+				<symbol
+					id="computer-device"
+					width="160"
+					height="140"
+					viewBox="0 0 160 140"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<!-- Outer Monitor Frame -->
+					<rect
+						x="20"
+						y="15"
+						width="120"
+						height="80"
+						rx="6"
+						fill="#2c3e50"
+					/>
+					<!-- Screen -->
+					<rect
+						x="28"
+						y="23"
+						width="104"
+						height="62"
+						rx="2"
+						fill="#3498db"
+					/>
+					<!-- Stand Neck -->
+					<rect x="70" y="95" width="20" height="20" fill="#7f8c8d" />
+					<!-- Stand Base -->
+					<rect
+						x="50"
+						y="115"
+						width="60"
+						height="8"
+						rx="4"
+						fill="#95a5a6"
+					/>
+				</symbol>
+				<symbol
+					id="network-switch"
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 240 84"
+					width="240"
+					height="84"
+					role="img"
+					aria-label="network-switch"
+				>
+					<rect
+						x="4"
+						y="10"
+						width="232"
+						height="64"
+						rx="8"
+						fill="#1e293b"
+						stroke="#0f172a"
+						stroke-width="2"
+					/>
+					<rect
+						x="12"
+						y="18"
+						width="216"
+						height="48"
+						rx="4"
+						fill="#334155"
+					/>
+
+					<!-- Status LEDs -->
+					<circle cx="24" cy="30" r="3" fill="#22c55e" />
+					<circle cx="24" cy="42" r="3" fill="#38bdf8" />
+					<circle cx="24" cy="54" r="3" fill="#f59e0b" />
+
+					<!-- Ethernet Ports (8 ports) -->
+					<g fill="#0f172a" stroke="#94a3b8" stroke-width="1.2">
+						<rect x="42" y="28" width="16" height="28" rx="2" />
+						<rect x="64" y="28" width="16" height="28" rx="2" />
+						<rect x="86" y="28" width="16" height="28" rx="2" />
+						<rect x="108" y="28" width="16" height="28" rx="2" />
+						<rect x="130" y="28" width="16" height="28" rx="2" />
+						<rect x="152" y="28" width="16" height="28" rx="2" />
+						<rect x="174" y="28" width="16" height="28" rx="2" />
+						<rect x="196" y="28" width="16" height="28" rx="2" />
+					</g>
+
+					<!-- Port pins -->
+					<g stroke="#cbd5e1" stroke-width="1">
+						<line x1="46" y1="50" x2="54" y2="50" />
+						<line x1="68" y1="50" x2="76" y2="50" />
+						<line x1="90" y1="50" x2="98" y2="50" />
+						<line x1="112" y1="50" x2="120" y2="50" />
+						<line x1="134" y1="50" x2="142" y2="50" />
+						<line x1="156" y1="50" x2="164" y2="50" />
+						<line x1="178" y1="50" x2="186" y2="50" />
+						<line x1="200" y1="50" x2="208" y2="50" />
+					</g>
+
+					<!-- Bidirectional switch arrows badge -->
+					<g
+						stroke="#e2e8f0"
+						stroke-width="1.6"
+						fill="none"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M217 36h9m-3-3 3 3-3 3" />
+						<path d="M226 48h-9m3-3-3 3 3 3" />
+					</g>
+				</symbol>
+				<symbol
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 240 160"
+					width="240"
+					height="160"
+					fill="none"
+					id="device-router"
+				>
+					<!-- Wi-Fi Signal Waves -->
+					<path
+						d="M98 48C110.15 36.5 129.85 36.5 142 48"
+						stroke="#3B82F6"
+						stroke-width="4"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M86 35C104.78 17.5 135.22 17.5 154 35"
+						stroke="#3B82F6"
+						stroke-width="4"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M110 61C115.52 55.8 124.48 55.8 130 61"
+						stroke="#3B82F6"
+						stroke-width="4"
+						stroke-linecap="round"
+					/>
+
+					<!-- Left & Right Antennas -->
+					<path
+						d="M68 95L56 38"
+						stroke="#334155"
+						stroke-width="6"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M172 95L184 38"
+						stroke="#334155"
+						stroke-width="6"
+						stroke-linecap="round"
+					/>
+
+					<!-- Router Feet -->
+					<rect
+						x="52"
+						y="132"
+						width="16"
+						height="8"
+						rx="3"
+						fill="#1E293B"
+					/>
+					<rect
+						x="172"
+						y="132"
+						width="16"
+						height="8"
+						rx="3"
+						fill="#1E293B"
+					/>
+
+					<!-- Main Router Body -->
+					<rect
+						x="36"
+						y="92"
+						width="168"
+						height="42"
+						rx="10"
+						fill="#475569"
+						stroke="#1E293B"
+						stroke-width="3"
+					/>
+
+					<!-- Front Panel Strip -->
+					<rect
+						x="46"
+						y="103"
+						width="148"
+						height="20"
+						rx="5"
+						fill="#1E293B"
+					/>
+
+					<!-- Status LEDs -->
+					<circle cx="62" cy="113" r="3.5" fill="#22C55E" />
+					<circle cx="76" cy="113" r="3.5" fill="#22C55E" />
+					<circle cx="90" cy="113" r="3.5" fill="#3B82F6" />
+					<circle cx="104" cy="113" r="3.5" fill="#F59E0B" />
+
+					<!-- Ventilation / Port Detail -->
+					<rect
+						x="148"
+						y="109"
+						width="34"
+						height="8"
+						rx="2"
+						fill="#334155"
+					/>
+				</symbol>
+			</defs>
+			<g
+				id="cables-layer"
+				fill="none"
+				stroke-width="4"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<!-- Router (center x=500, y=155) to Switch (center x=500, y=280) -->
+				<path
+					class="cable uplink"
+					d="M 500 155 L 500 280"
+					stroke="#f59e0b"
+				/>
+
+				<!-- Switch (x=450, y=280) to Left LAN PC (center x=260, y=460) -->
+				<path
+					class="cable lan"
+					d="M 450 280 L 450 350 L 260 350 L 260 460"
+					stroke="#3b82f6"
+				/>
+
+				<!-- Switch (x=550, y=280) to Right LAN PC (center x=740, y=460) -->
+				<path
+					class="cable lan"
+					d="M 550 280 L 550 350 L 740 350 L 740 460"
+					stroke="#3b82f6"
+				/>
+			</g>
+			<g id="devices-layer">
+				<use
+					href="#device-router"
+					class="device router"
+					x="380"
+					y="50"
+				/>
+				<use
+					href="#network-switch"
+					class="device switch"
+					x="380"
+					y="250"
+				/>
+				<use
+					href="#computer-device"
+					class="device computer"
+					x="180"
+					y="400"
+				/>
+				<use
+					href="#computer-device"
+					class="device computer"
+					x="660"
+					y="400"
+				/>
+			</g>
+		</svg>
+
 		<script type="module" src="src/main.js"></script>
 	</body>
 </html>

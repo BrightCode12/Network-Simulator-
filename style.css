@@ -1,0 +1,17 @@
+.computers{
+    display: flex;
+    justify-content: space-evenly;
+
+}
+.networkSwitch{
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    margin-top: 100px;
+}
+.router{
+    display: flex;
+    justify-content: center;
+    align-content: center;
+   margin-top: 100px;
+}
