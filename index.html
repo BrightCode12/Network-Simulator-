@@ -220,7 +220,7 @@
 					/>
 				</symbol>
 			</defs>
-			<g
+			<!-- <g
 				id="cables-layer"
 				fill="none"
 				stroke-width="4"
@@ -228,13 +228,13 @@
 				stroke-linejoin="round"
 			>
 				<!-- Router (center x=500, y=155) to Switch (center x=500, y=280) -->
-				<path
+			<!-- <path
 					class="cable uplink"
 					d="M 500 155 L 500 280"
 					stroke="#f59e0b"
 				/>
 
-				<!-- Switch (x=450, y=280) to Left LAN PC (center x=260, y=460) -->
+				Switch (x=450, y=280) to Left LAN PC (center x=260, y=460)
 				<path
 					class="cable lan"
 					d="M 450 280 L 450 350 L 260 350 L 260 460"
@@ -242,12 +242,20 @@
 				/>
 
 				<!-- Switch (x=550, y=280) to Right LAN PC (center x=740, y=460) -->
-				<path
+			<!-- <path
 					class="cable lan"
 					d="M 550 280 L 550 350 L 740 350 L 740 460"
 					stroke="#3b82f6"
-				/>
-			</g>
+				/> -->
+			<!-- </g>  -->
+
+			<!-- Using co-ordinate to draw lines -->
+			<g
+				id="cable-layer"
+				fill="none"
+				stroke-width="4"
+				stroke-linecap="round"
+			></g>
 			<g id="devices-layer">
 				<use
 					href="#device-router"
