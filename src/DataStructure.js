@@ -1,7 +1,11 @@
 class MacAddressGenerator {
+	static MAX_COUNTER = 0xffffffffff;
 	static counter = 1;
 
 	static next() {
+		if (this.counter > this.MAX_COUNTER) {
+			throw new Error("MAC address pool exhausted.");
+		}
 		const hex = (this.counter++).toString(16).padStart(10, "0");
 		const octets = hex.match(/.{2}/g);
 		return `02:${octets.join(":")}`;
@@ -20,7 +24,6 @@ class NetworkDevice {
 	createInterfaces(count, { idPrefix, namePrefix, macPrefix, startAt = 0 }) {
 		Array.from({ length: count }, (_, i) => {
 			const num = i + startAt;
-			const hex = num.toString(16).padStart(2, "0");
 			this.addInterface(
 				new networkInterface(
 					`${this.id}-${idPrefix}-${num}`,
@@ -61,11 +64,12 @@ class NetworkDevice {
 }
 
 class Computer extends NetworkDevice {
-	constructor(id, name, os = "windows") {
+	constructor(id, name, os = "windows", niCount = 8) {
 		super(id, name, "computer");
 		this.os = os;
 		this.defaultGateway = null;
 		this.dnsServer = [];
+		this.niCount = niCount;
 		this.arpTable = {};
 
 		this.createInterfaces(niCount, {
@@ -107,6 +111,7 @@ class Router extends NetworkDevice {
 		this.layer = 3;
 		this.model = model;
 		this.routingTable = [];
+
 		this.createInterfaces(interfaceCount, {
 			idPrefix: "if",
 			namePrefix: "Gig0/",
