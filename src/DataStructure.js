@@ -53,7 +53,7 @@ class SwitchPort extends Port {
 	}
 }
 
-class networkInterface {
+class NetworkInterface {
 	constructor(
 		id,
 		name,
@@ -67,8 +67,8 @@ class networkInterface {
 		this.deviceId = null;
 		this.portId = portId;
 		this.macAddress = macAddress;
-		this.IpAddress = ipAddress;
-		this.SubnetMask = subnetMask;
+		this.ipAddress = ipAddress;
+		this.subnetMask = subnetMask;
 		this.status = "up";
 	}
 }
@@ -165,7 +165,7 @@ class NetworkDevice {
 			}
 
 			this.addInterface(
-				new networkInterface(
+				new NetworkInterface(
 					ifaceId,
 					ifaceName,
 					MacAddressGenerator.next(),
@@ -228,8 +228,10 @@ class NetworkDevice {
 			return links.some(
 				(link) =>
 					link.status === "up" &&
-					((link.source.deviceId === this.id && link.source.portId === port.id) ||
-						(link.target.deviceId === this.id && link.target.portId === port.id)),
+					((link.source.deviceId === this.id &&
+						link.source.portId === port.id) ||
+						(link.target.deviceId === this.id &&
+							link.target.portId === port.id)),
 			);
 		});
 	}
@@ -240,8 +242,7 @@ class Computer extends NetworkDevice {
 		super(id, name, "computer");
 		this.os = os;
 		this.defaultGateway = null;
-		this.dnsServer = [];
-		this.niCount = niCount;
+		this.dnsServers = [];
 		this.arpTable = {};
 
 		this.createInterfaces(niCount, {
@@ -256,7 +257,7 @@ class Hub extends NetworkDevice {
 	constructor(id, name, portCount = 4) {
 		super(id, name, "hub");
 		this.layer = 1;
-	
+
 		this.createPorts(portCount, {
 			idPrefix: "port",
 			namePrefix: "port",
@@ -272,7 +273,6 @@ class Switch extends NetworkDevice {
 		this.isManaged = isManaged;
 		this.macAddressTable = {};
 		this.vlans = [{ id: 1, name: "default" }];
-		this.portCount = portCount;
 
 		this.createPorts(portCount, {
 			idPrefix: "port",
@@ -282,7 +282,7 @@ class Switch extends NetworkDevice {
 		});
 		if (isManaged) {
 			this.addInterface(
-				new networkInterface(
+				new NetworkInterface(
 					`${this.id}-vlan-1`,
 					"Vlan1",
 					MacAddressGenerator.next(),
@@ -300,7 +300,7 @@ class Router extends NetworkDevice {
 		this.model = model;
 		this.routingTable = [];
 		this.arpTable = {};
-		
+
 		this.createInterfaces(interfaceCount, {
 			idPrefix: "if",
 			namePrefix: "Gig0/",
