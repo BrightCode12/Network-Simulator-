@@ -10,6 +10,30 @@ class MacAddressGenerator {
 		const octets = hex.match(/.{2}/g);
 		return `02:${octets.join(":")}`;
 	}
+
+	static sync(existingMacs = []) {
+		for (const mac of existingMacs) {
+			if (
+				typeof mac === "string" &&
+				mac.toLowerCase().startsWith("02:")
+			) {
+				const numericValue = parseInt(
+					mac.slice(3).replace(/:/g, ""),
+					16,
+				);
+				if (
+					!Number.isNaN(numericValue) &&
+					numericValue >= this.counter
+				) {
+					this.counter = numericValue + 1;
+				}
+			}
+		}
+	}
+
+	static reset() {
+		this.counter = 1;
+	}
 }
 
 class NetworkDevice {
